@@ -43,17 +43,17 @@ const signalPillars = [
 <BaseLayout title={SITE.title} description={SITE.description} canonicalPath="/" jsonLd={jsonLd}>
   <!-- HERO -->
   <section id="top" class="relative overflow-hidden hero-bg data-grid-bg border-b border-[var(--border)]">
-    <div class="mx-auto max-w-screen-xl px-6 py-8 sm:py-12 lg:py-16">
-      <div class="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-        <div>
-          <div class="inline-flex items-center gap-x-2.5 px-3.5 py-1.5 rounded-full border border-sky-400/35 bg-sky-400/10 mb-5">
-            <span class="w-2 h-2 bg-sky-400 rounded-full data-pulse" aria-hidden="true"></span>
-            <span class="uppercase tracking-[2.5px] text-[11px] font-semibold text-sky-400">
+    <div class="mx-auto max-w-screen-xl px-4 sm:px-6 py-6 sm:py-12 lg:py-16">
+      <div class="grid gap-6 sm:gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-x-2 px-3 py-1.5 rounded-full border border-sky-400/35 bg-sky-400/10 mb-4 sm:mb-5">
+            <span class="w-2 h-2 bg-sky-400 rounded-full data-pulse shrink-0" aria-hidden="true"></span>
+            <span class="uppercase tracking-[1.8px] sm:tracking-[2.5px] text-[10px] sm:text-[11px] font-semibold text-sky-400">
               Domain for sale · Concept preview
             </span>
           </div>
 
-          <h1 class="text-[34px] sm:text-5xl lg:text-[58px] leading-[1.02] font-display font-bold tracking-tight mb-3 text-balance">
+          <h1 class="text-[26px] sm:text-5xl lg:text-[58px] leading-[1.04] font-display font-bold tracking-tight mb-3 break-words">
             {SITE.domain}
           </h1>
 
@@ -92,7 +92,7 @@ const signalPillars = [
           </ul>
         </div>
 
-        <article class="card-surface p-5 sm:p-6 shadow-2xl shadow-sky-950/20">
+        <article class="min-w-0 card-surface p-4 sm:p-6 shadow-2xl shadow-sky-950/20">
           <div class="flex items-center justify-between gap-4 mb-4">
             <p class="uppercase tracking-[2.5px] text-[11px] font-semibold text-sky-400">Acquisition plate</p>
             <span class="rounded-full border border-teal-400/40 bg-teal-400/10 px-3 py-0.5 text-xs font-medium text-teal-400">
