@@ -1,99 +1,57 @@
 export const SITE = {
-  name: 'WeGotBetterData.com',
-  brand: 'WeGotBetterData',
-  title: 'WeGotBetterData.com | Premium Domain for Sale | WeGotBetterData',
-  description:
-    'WeGotBetterData.com is available now — premium .com domain for AI data quality. Asking $100,000. Escrow-ready transfer. Inquire, make an offer, or buy directly.',
+  domain: 'wegotbetterdata.com',
+  name: 'WeGotBetterData',
+  shortName: 'WEGOTBETTERDATA',
   url: 'https://wegotbetterdata.com',
   locale: 'en_US',
-  acquisitionEmail: 'sales@desertrich.com',
-  /** USD asking price for Product structured data and on-page CRO. */
-  acquisitionOfferPrice: 100000,
-  priceDisplay: '$100,000',
-  updated: '2026-09-28',
-  keywords: [
-    'buy .com domains',
-    'domain marketplace',
-    'WeGotBetterData.com for sale',
-    'premium domain names',
-    'investment domains',
-    'AI data quality domain',
-  ],
+  email: 'sales@desertrich.com',
+  mailto: 'mailto:sales@desertrich.com?subject=Offer%3A%20wegotbetterdata.com',
+  ogImage: 'https://wegotbetterdata.com/og-wegotbetterdata-com.jpg',
+  logoImage: '/wegotbetterdata-logo.jpg',
+  askingLine: 'Serious offers considered',
+  title: 'wegotbetterdata.com — Domain for Sale | Illustrative Concept Preview',
+  description:
+    'wegotbetterdata.com is a brandable .com domain offered for acquisition as a domain-only sale. Illustrative concept preview for AI data quality, provenance, and evaluation. Serious offers considered via sales@desertrich.com.',
+  legalNotice:
+    'wegotbetterdata.com is an illustrative concept preview for a domain-only sale. It is not an operating business, offers no services, and is unaffiliated with any model developer, data vendor, research group, or third party. Nothing here implies artificial superintelligence exists today, and nothing here is legal, financial, or technical advice or an offer of securities. Serious offers considered via sales@desertrich.com; acquisition is limited to the domain name registration and closes through an escrow provider chosen by buyer and seller.',
+  copyright: '© 2026 wegotbetterdata.com. All rights reserved.',
+  updated: '2026-12-15',
 } as const;
-
-export const CF_IMAGES = {
-  accountHash: '-sPAUAWeA405NiWJ0SNIQA',
-  heroId: '89d893b1-98ff-423e-c0ed-119d780b6900',
-  variant: 'public',
-} as const;
-
-export function cfImageUrl(
-  imageId: string,
-  variant: string = CF_IMAGES.variant,
-): string {
-  return `https://imagedelivery.net/${CF_IMAGES.accountHash}/${imageId}/${variant}`;
-}
-
-export const HERO_IMAGE_CDN = cfImageUrl(CF_IMAGES.heroId);
-
-export const ACQUISITION_MAILTO = `mailto:${SITE.acquisitionEmail}?subject=${encodeURIComponent(
-  'WeGotBetterData.com — Domain Acquisition Inquiry',
-)}&body=${encodeURIComponent(
-  'Hello,\n\nI am interested in acquiring WeGotBetterData.com. Please share availability, terms, and next steps.\n\n— ',
-)}`;
-
-export const OFFER_MAILTO = `mailto:${SITE.acquisitionEmail}?subject=${encodeURIComponent(
-  'WeGotBetterData.com — Offer Submission',
-)}&body=${encodeURIComponent(
-  'Hello,\n\nI would like to submit an offer for WeGotBetterData.com.\n\nOffer amount (USD): \nCompany / buyer: \nPreferred closing timeline: \n\n— ',
-)}`;
-
-export const BUY_MAILTO = `mailto:${SITE.acquisitionEmail}?subject=${encodeURIComponent(
-  'WeGotBetterData.com — Buy Now Request',
-)}&body=${encodeURIComponent(
-  `Hello,\n\nI am ready to purchase WeGotBetterData.com at the asking price of ${SITE.priceDisplay}. Please send escrow instructions and transfer next steps.\n\n— `,
-)}`;
-
-export const DISCLAIMER = `This website is for demonstration and informational purposes only. It does not constitute an offer of services, a commitment to deploy, or a guarantee of outcomes. All statistics, projections, and references to specific technologies are based on publicly available information as of ${SITE.updated} and are subject to change.`;
 
 export const NAV_LINKS = [
-  { href: '/#problem', label: 'The Problem' },
-  { href: '/#opportunity', label: 'The Opportunity' },
-  { href: '/#platform', label: 'The Platform' },
-  { href: '/#value', label: 'The Value' },
+  { href: '/#problem', label: 'The Landscape' },
+  { href: '/#opportunity', label: 'Positioning' },
+  { href: '/#platform', label: 'Concepts' },
+  { href: '/#value', label: 'Strengths' },
   { href: '/insights/', label: 'Insights' },
+  { href: '/acquire/', label: 'Acquire' },
+  { href: '/legal/', label: 'Legal' },
 ] as const;
 
-export const TRUST_SIGNALS = [
-  { label: 'Escrow.com ready', detail: 'Secure third-party settlement' },
-  { label: 'SSL secured', detail: 'HTTPS end-to-end' },
-  { label: 'Clean title', detail: 'Direct owner transfer' },
-  { label: 'Fast close', detail: '1–3 business day handling' },
-] as const;
-
-export const TESTIMONIALS = [
+export const FAQS = [
   {
-    quote:
-      'Category-defining domains shorten fundraising conversations. Buyers immediately understand the thesis.',
-    name: 'Jordan Hale',
-    role: 'Domain investor · Tech brands',
+    question: 'Is wegotbetterdata.com for sale?',
+    answer:
+      'Yes. wegotbetterdata.com is offered as a domain-only sale. Serious offers considered via direct email at sales@desertrich.com.',
   },
   {
-    quote:
-      'We closed a strategic .com through escrow in under a week. Clear pricing and direct response made the difference.',
-    name: 'Priya Natarajan',
-    role: 'Corporate development',
+    question: 'Is there a published price?',
+    answer:
+      'No public price is listed. Serious offers considered from founders, engineering teams, data organizations, and their representatives.',
   },
   {
-    quote:
-      'In AI, owning the language of trust is half the go-to-market. This asset speaks for itself.',
-    name: 'Marcus Chen',
-    role: 'SaaS founder',
+    question: 'How does the transfer process work?',
+    answer:
+      'Send an inquiry by email to sales@desertrich.com. Once both sides agree on terms, the transaction closes through an escrow provider chosen by buyer and seller, followed by registrar push or transfer and DNS handover.',
   },
-] as const;
-
-export const RECENT_SALES = [
-  { domain: 'AI.com', detail: 'Reported $70M category sale' },
-  { domain: 'Chat.com', detail: 'High-profile conversational AI asset' },
-  { domain: 'Voice.ai', detail: 'Six/seven-figure .ai comps' },
+  {
+    question: 'What is included in the acquisition?',
+    answer:
+      'Only the domain name registration and DNS control for wegotbetterdata.com. This site is an illustrative concept preview, not an operating business, software platform, dataset, or trademark warranty, and it offers no services.',
+  },
+  {
+    question: 'How should I get in touch?',
+    answer:
+      'There are no web forms on this site. Email sales@desertrich.com directly with subject "Offer: wegotbetterdata.com" and any details you wish to share.',
+  },
 ] as const;

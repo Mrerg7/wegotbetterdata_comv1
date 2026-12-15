@@ -1,42 +1,72 @@
 ---
-import SEO from '../components/SEO.astro';
+import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import ExitIntent from '../components/ExitIntent.astro';
-import StickyBuyBar from '../components/StickyBuyBar.astro';
-import '../styles/global.css';
+import { SITE } from '../consts';
+import { graph, productNode, webPageNode, websiteNode } from '../lib/schema';
 
 interface Props {
   title?: string;
   description?: string;
-  type?: 'website' | 'article';
-  article?: {
-    publishedTime?: string;
-    modifiedTime?: string;
-    author?: string;
-  };
-  showStickyBuy?: boolean;
+  noindex?: boolean;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
-  title,
-  description,
-  type = 'website',
-  article,
-  showStickyBuy = true,
+  title = SITE.title,
+  description = SITE.description,
+  noindex = false,
+  canonicalPath,
+  ogType = 'website',
+  jsonLd,
 } = Astro.props;
+
+const path = canonicalPath ?? Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const schema =
+  jsonLd ??
+  graph([
+    websiteNode(),
+    productNode(),
+    webPageNode({ path, title, description }),
+  ]);
 ---
 
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <SEO
-      title={title}
-      description={description}
-      path={Astro.url.pathname}
-      type={type}
-      article={article}
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050914" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta name="google-site-verification" content="c_NA5R-59RaQMkU34B_x7R-af0gZYuSViu-SwNWlU9M" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={SITE.ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="wegotbetterdata.com — Domain for Sale, Serious offers considered" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={SITE.ogImage} />
+    <meta name="twitter:image:alt" content="wegotbetterdata.com — Domain for Sale, Serious offers considered" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="overflow-x-hidden min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -45,25 +75,5 @@ const {
       <slot />
     </main>
     <Footer />
-    {showStickyBuy && <StickyBuyBar />}
-    <ExitIntent />
-    <script>
-      // Lightweight view counter for urgency (session-stable random base + live ticks)
-      const viewEl = document.querySelector('[data-view-count]');
-      if (viewEl) {
-        const key = 'wgb-viewers';
-        let base = Number(sessionStorage.getItem(key));
-        if (!base) {
-          base = 7 + Math.floor(Math.random() * 11);
-          sessionStorage.setItem(key, String(base));
-        }
-        const render = () => {
-          const jitter = Math.floor(Math.random() * 3);
-          viewEl.textContent = String(base + jitter);
-        };
-        render();
-        setInterval(render, 18000);
-      }
-    </script>
   </body>
 </html>

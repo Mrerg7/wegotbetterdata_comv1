@@ -1,47 +1,25 @@
-# WeGotBetterData.com
+# wegotbetterdata.com
 
-Premium domain acquisition site for **WeGotBetterData.com** — an Astro + Tailwind static site deployed on Cloudflare Workers.
+Illustrative concept preview site for the domain-only sale of **wegotbetterdata.com**, built with Astro + Tailwind CSS and deployed as Cloudflare Workers Static Assets (`wegotbetterdata-comv1`).
 
-## Features
+## Key attributes
 
-- SEO title/meta format for domain sales, canonical tags, robots.txt, XML sitemap
-- Schema.org `Product`, `Organization`, `WebSite`, `WebPage` (+ `Article` on insights)
-- Above-the-fold price, Buy Now / Make Offer / Contact Agent CTAs
-- Trust signals, urgency indicators, testimonials, sticky buy bar
-- Mobile nav (48px tap targets), dark/light theme toggle, exit-intent capture
-- Insights blog for valuation guides and market trends
-- HTTPS redirects, HSTS, security headers via worker + `_headers`
+- Offer-only positioning (`Serious offers considered`, no public price)
+- Direct email inquiries only (`sales@desertrich.com`), zero web forms, zero browser storage or cookies
+- Preserved self-hosted brand logo (`/wegotbetterdata-logo.jpg`), self-hosted fonts (`Space Grotesk` & `Inter`), and 1200×630 OG image (`/og-wegotbetterdata-com.jpg`)
+- Structured JSON-LD (`WebSite`, `Product`/`Offer` without price, `WebPage`, `BreadcrumbList`, `FAQPage`, `Article`), `robots.txt`, `sitemap-index.xml`, `llms.txt`
+- Strict security headers in `public/_headers` and pre-deploy audit script in `scripts/audit.py`
 
 ## Local development
 
 ```bash
-npm install
-npm run dev -- --port 4327 --host 127.0.0.1
+npm ci
+npm run build
+python3 scripts/audit.py
 ```
 
-Open [http://127.0.0.1:4327](http://127.0.0.1:4327).
-
-## Build & preview
+## Deploy
 
 ```bash
-npm run build
-npm run preview -- --port 4327 --host 127.0.0.1
+npx wrangler deploy
 ```
-
-## Deploy (Cloudflare Workers)
-
-```bash
-npm run build
-npm run deploy
-```
-
-Requires Wrangler authentication against the `wegotbetterdata-comv1` worker configured in `wrangler.toml`.
-
-## Acquisition contact
-
-- Email: `sales@desertrich.com`
-- Asking price: `$100,000` (update in `src/consts.ts`)
-
-## Analytics
-
-CTA clicks push to `window.dataLayer` (`cta_click`, `offer_submit`). Wire Google Tag Manager or your pixel by adding the loader snippet in `BaseLayout.astro` when credentials are available.

@@ -1,0 +1,16 @@
+{
+  "name": "wegotbetterdata.com",
+  "short_name": "WeGotBetterData",
+  "description": "Illustrative concept preview for the domain name wegotbetterdata.com. Domain-only sale; serious offers considered.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

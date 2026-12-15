@@ -1,149 +1,235 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { FAQS, SITE } from '../consts';
 import {
-  HERO_IMAGE_CDN,
-  SITE,
-  BUY_MAILTO,
-  OFFER_MAILTO,
-  ACQUISITION_MAILTO,
-  TRUST_SIGNALS,
-  TESTIMONIALS,
-  RECENT_SALES,
-} from '../consts';
+  faqNode,
+  graph,
+  productNode,
+  webPageNode,
+  websiteNode,
+} from '../lib/schema';
+
+const jsonLd = graph([
+  websiteNode(),
+  productNode(),
+  webPageNode({ path: '/', title: SITE.title, description: SITE.description }),
+  faqNode(FAQS),
+]);
+
+const signalPillars = [
+  {
+    label: 'Accuracy',
+    summary: 'Factual grounding',
+    detail: 'Structured evaluation of claim verification and output reliability.',
+  },
+  {
+    label: 'Freshness',
+    summary: 'Update cadence',
+    detail: 'Clear visibility into how often source corpora are refreshed.',
+  },
+  {
+    label: 'Provenance',
+    summary: 'Source lineage',
+    detail: 'Documented origins and transparent dataset governance.',
+  },
+  {
+    label: 'Clarity',
+    summary: 'Plain benchmarks',
+    detail: 'Readable comparisons focused on measurable data quality.',
+  },
+] as const;
 ---
 
-<BaseLayout>
+<BaseLayout title={SITE.title} description={SITE.description} canonicalPath="/" jsonLd={jsonLd}>
   <!-- HERO -->
-  <section data-hero class="relative min-h-[100dvh] flex items-center justify-center overflow-hidden hero-bg data-grid-bg">
-    <div class="absolute inset-0 z-0">
-      <img
-        src={HERO_IMAGE_CDN}
-        alt="WeGotBetterData.com premium domain visualization"
-        width="1920"
-        height="1080"
-        class="w-full h-full object-cover"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="absolute inset-0 bg-gradient-to-b from-[#050914]/85 via-[#050914]/60 to-[#050914]/95"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(#38bdf8_0.6px,transparent_1px)] bg-[length:6px_6px] opacity-[0.06]"></div>
-    </div>
-
-    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-28">
-      <div class="inline-flex items-center gap-x-2 px-4 py-2 rounded-full border border-sky-400/30 bg-sky-400/5 mb-6 min-h-10">
-        <div class="w-2 h-2 bg-sky-400 rounded-full data-pulse" aria-hidden="true"></div>
-        <span class="uppercase tracking-[3px] text-xs text-sky-300">Premium .com · Available for acquisition</span>
-      </div>
-
-      <p class="font-display text-sky-300/90 text-sm sm:text-base tracking-[4px] uppercase mb-4">
-        Domain marketplace listing
-      </p>
-
-      <h1 class="text-[42px] sm:text-[56px] md:text-[80px] leading-[0.95] font-display font-bold tracking-tighter mb-4 text-balance text-white">
-        WeGotBetterData.com
-      </h1>
-
-      <p class="text-xl md:text-2xl font-display font-semibold text-white/90 mb-3">
-        We Got <span class="data-gradient">Better Data.</span>
-      </p>
-
-      <p class="max-w-2xl mx-auto mb-8 text-lg md:text-xl text-slate-300 font-light leading-relaxed">
-        Category-owning premium domain for AI data quality — priced at
-        <span class="text-white font-semibold">{SITE.priceDisplay}</span>, escrow-ready, and built for strategic buyers.
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-8 text-sm text-slate-300">
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 min-h-10">
-          Asking <strong class="text-sky-300">{SITE.priceDisplay}</strong>
-        </span>
-        <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 min-h-10 text-amber-200">
-          <span class="w-2 h-2 rounded-full bg-amber-400" aria-hidden="true"></span>
-          1 premium asset remaining
-        </span>
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 min-h-10">
-          <span data-view-count>12</span> people viewing
-        </span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-        <a href={BUY_MAILTO} class="btn-accent" data-track="hero-buy">
-          Buy Now
-          <span class="text-xl" aria-hidden="true">↗</span>
-        </a>
-        <a href="/offer/" class="btn-outline !text-sky-200" data-track="hero-offer">Make Offer</a>
-        <a href={ACQUISITION_MAILTO} class="btn-outline !text-sky-200" data-track="hero-agent">Contact Agent</a>
-      </div>
-
-      <ul class="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto" aria-label="Trust signals">
-        {TRUST_SIGNALS.map((item) => (
-          <li class="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-left min-w-[140px]">
-            <p class="text-sm font-semibold text-white">{item.label}</p>
-            <p class="text-xs text-slate-400">{item.detail}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-y-1 text-xs tracking-[3px] text-white/30">
-      <span>THE INDEX THE MARKET WILL CONSULT</span>
-      <div class="w-px h-8 bg-gradient-to-b from-transparent via-sky-400/40 to-transparent"></div>
-    </div>
-  </section>
-
-  <!-- SOCIAL PROOF STRIP -->
-  <section class="section-bg border-y border-[var(--border)] py-10" aria-label="Market comps and social proof">
-    <div class="mx-auto max-w-screen-xl px-6">
-      <div class="grid gap-8 lg:grid-cols-[1fr_1.2fr] items-center">
+  <section id="top" class="relative overflow-hidden hero-bg data-grid-bg border-b border-[var(--border)]">
+    <div class="mx-auto max-w-screen-xl px-6 py-8 sm:py-12 lg:py-16">
+      <div class="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
         <div>
-          <p class="uppercase tracking-[3px] text-xs text-sky-400 mb-2 font-semibold">Recent category sales</p>
-          <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight">Industry recognition for premium names</h2>
-        </div>
-        <ul class="grid sm:grid-cols-3 gap-4">
-          {RECENT_SALES.map((sale) => (
-            <li class="card-surface p-4">
-              <p class="font-display font-semibold text-sky-400">{sale.domain}</p>
-              <p class="text-sm text-[var(--muted)] mt-1">{sale.detail}</p>
+          <div class="inline-flex items-center gap-x-2.5 px-3.5 py-1.5 rounded-full border border-sky-400/35 bg-sky-400/10 mb-5">
+            <span class="w-2 h-2 bg-sky-400 rounded-full data-pulse" aria-hidden="true"></span>
+            <span class="uppercase tracking-[2.5px] text-[11px] font-semibold text-sky-400">
+              Domain for sale · Concept preview
+            </span>
+          </div>
+
+          <h1 class="text-[34px] sm:text-5xl lg:text-[58px] leading-[1.02] font-display font-bold tracking-tight mb-3 text-balance">
+            {SITE.domain}
+          </h1>
+
+          <p class="text-xl sm:text-2xl font-display font-semibold mb-4">
+            We Got <span class="data-gradient">Better Data.</span>
+          </p>
+
+          <p class="max-w-xl mb-6 text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+            An illustrative concept preview for AI data quality, dataset provenance, and evaluation tooling.
+            <strong class="text-[var(--fg)] font-semibold"> {SITE.askingLine}.</strong> Domain-only sale.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-6">
+            <a href={SITE.mailto} class="btn-accent">
+              Email an offer
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/acquire/" class="btn-outline">
+              Acquisition details
+            </a>
+          </div>
+
+          <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[var(--muted)]">
+            <li class="inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-400" aria-hidden="true"></span>
+              Exact-match .com
             </li>
-          ))}
-        </ul>
+            <li class="inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
+              {SITE.askingLine}
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400" aria-hidden="true"></span>
+              Domain-only sale
+            </li>
+          </ul>
+        </div>
+
+        <article class="card-surface p-5 sm:p-6 shadow-2xl shadow-sky-950/20">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <p class="uppercase tracking-[2.5px] text-[11px] font-semibold text-sky-400">Acquisition plate</p>
+            <span class="rounded-full border border-teal-400/40 bg-teal-400/10 px-3 py-0.5 text-xs font-medium text-teal-400">
+              Available
+            </span>
+          </div>
+
+          <div class="logo-plate">
+            <img
+              src={SITE.logoImage}
+              alt="wegotbetterdata.com brand logo with rising navy-to-teal chart icon"
+              width="1366"
+              height="745"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-3 mt-5 text-sm">
+            <div>
+              <dt class="text-xs text-[var(--muted)]">Length</dt>
+              <dd class="font-medium mt-0.5">15 characters</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-[var(--muted)]">Extension</dt>
+              <dd class="font-medium mt-0.5">.com</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-[var(--muted)]">Offers</dt>
+              <dd class="font-medium mt-0.5">{SITE.askingLine}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-[var(--muted)]">Transfer</dt>
+              <dd class="font-medium mt-0.5">Buyer &amp; seller escrow</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-[var(--muted)]">Scope</dt>
+              <dd class="font-medium mt-0.5">Domain-only sale</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-[var(--muted)]">Inquiries</dt>
+              <dd class="font-medium mt-0.5">Direct email only</dd>
+            </div>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section id="problem" class="section-bg py-24">
+  <!-- SIGNATURE DATA-SIGNAL BAND (below hero, never over logo, reduced-motion still) -->
+  <section id="signal" class="section-bg border-b border-[var(--border)] py-12" aria-label="Illustrative data quality signal framework">
+    <div class="mx-auto max-w-screen-xl px-6">
+      <div class="card-surface p-6 sm:p-8 relative overflow-hidden">
+        <div
+          class="signal-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-sky-400/10 to-transparent"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div>
+            <p class="uppercase tracking-[3px] text-xs text-sky-400 font-semibold mb-2">Signal architecture</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+              From raw corpus to verifiable trust
+            </h2>
+            <p class="text-sm text-[var(--muted)] leading-relaxed mb-5">
+              Illustrative visual motif showing how a data-quality brand frames grounding, freshness, and source transparency.
+            </p>
+
+            <div class="flex items-end gap-2 h-14 pt-2" aria-hidden="true">
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-sky-600 to-sky-400" style="height:36%"></span>
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-sky-600 to-sky-400" style="height:54%"></span>
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-sky-500 to-cyan-400" style="height:46%"></span>
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-sky-500 to-cyan-400" style="height:72%"></span>
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-cyan-500 to-teal-400" style="height:64%"></span>
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-cyan-500 to-teal-400" style="height:86%"></span>
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-teal-600 to-teal-400" style="height:78%"></span>
+              <span class="signal-bar w-3 rounded-t-md bg-gradient-to-t from-teal-600 to-teal-300" style="height:100%"></span>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            {signalPillars.map((pillar) => (
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)]/70 p-4">
+                <p class="font-display text-lg font-bold text-sky-400">{pillar.label}</p>
+                <p class="text-xs uppercase tracking-[1.8px] text-[var(--fg)]/80 mt-0.5">{pillar.summary}</p>
+                <p class="text-sm text-[var(--muted)] mt-2 leading-relaxed">{pillar.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LANDSCAPE -->
+  <section id="problem" class="section-bg py-20 sm:py-24">
     <div class="mx-auto max-w-screen-xl px-6">
       <div class="grid md:grid-cols-12 gap-x-12 items-start">
         <div class="md:col-span-5">
-          <div class="sticky top-28">
-            <div class="uppercase tracking-[3px] text-xs text-sky-400 mb-3 font-semibold">The Landscape</div>
-            <h2 class="text-4xl md:text-6xl font-display font-bold leading-none tracking-tight mb-6">
-              AI Choice Overload<br />Meets Data<br /><span class="text-sky-400">Uncertainty</span>
+          <div class="md:sticky md:top-24">
+            <p class="uppercase tracking-[3px] text-xs text-sky-400 mb-3 font-semibold">The Landscape</p>
+            <h2 class="text-3xl sm:text-5xl font-display font-bold leading-tight tracking-tight mb-6">
+              AI Choice Overload Meets Data <span class="text-sky-400">Uncertainty</span>
             </h2>
             <div class="w-16 h-px bg-gradient-to-r from-sky-400 to-transparent mb-6"></div>
-            <p class="text-lg text-[var(--muted)] leading-relaxed">
-              Hundreds of AI models and providers compete for attention. Each claims superior intelligence, reasoning, or "real-time knowledge." Yet behind every response lies training data that vary dramatically in accuracy, freshness, bias, and transparency.
+            <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+              Dozens of models and data platforms compete for attention with broad capability claims. Behind every system sits underlying training and retrieval data that differ sharply in accuracy, freshness, governance, and transparency.
             </p>
           </div>
         </div>
 
-        <div class="md:col-span-7 mt-12 md:mt-0 space-y-6">
-          <div class="card-surface p-8 card-hover reveal">
-            <h3 class="text-lg font-semibold mb-2">Hallucinations & Confident Fabrications</h3>
-            <p class="text-[var(--muted)] leading-relaxed">AI models routinely generate plausible-sounding but factually incorrect information, eroding trust across every sector from healthcare to legal services.</p>
-          </div>
-          <div class="card-surface p-8 card-hover reveal">
-            <h3 class="text-lg font-semibold mb-2">Opaque & Outdated Training Corpora</h3>
-            <p class="text-[var(--muted)] leading-relaxed">Hidden training data sources and stale information create concealed risks that can surface as compliance violations, biased outputs, or catastrophic failures in production.</p>
-          </div>
-          <div class="card-surface p-8 card-hover reveal">
-            <h3 class="text-lg font-semibold mb-2">Benchmark Gaming & Hype-Driven Decisions</h3>
-            <p class="text-[var(--muted)] leading-relaxed">Marketing claims and cherry-picked benchmarks make objective comparison nearly impossible, forcing enterprises into high-stakes procurement decisions without a neutral, authoritative source.</p>
-          </div>
-          <div class="mt-8 p-6 bg-sky-400/5 border border-sky-400/20 rounded-2xl reveal">
-            <p class="text-lg text-sky-200/90 italic font-light">
-              "The market has moved past the 'which model is smartest?' phase. We are now entering the <span class="font-semibold text-[var(--fg)]">'whose data can I actually trust?'</span> era."
+        <div class="md:col-span-7 mt-10 md:mt-0 space-y-5">
+          <article class="card-surface p-7 card-hover">
+            <h3 class="font-display text-lg font-semibold mb-2">Hallucinations &amp; Unverified Outputs</h3>
+            <p class="text-[var(--muted)] leading-relaxed">
+              Fluent responses can still contain factual errors, creating friction for teams deploying automated tools in sensitive operational workflows.
+            </p>
+          </article>
+
+          <article class="card-surface p-7 card-hover">
+            <h3 class="font-display text-lg font-semibold mb-2">Opaque &amp; Stale Training Sources</h3>
+            <p class="text-[var(--muted)] leading-relaxed">
+              Undocumented dataset origins and outdated reference corpora introduce blind spots that are difficult for engineering and compliance teams to audit.
+            </p>
+          </article>
+
+          <article class="card-surface p-7 card-hover">
+            <h3 class="font-display text-lg font-semibold mb-2">Noisy Benchmarks &amp; Unclear Claims</h3>
+            <p class="text-[var(--muted)] leading-relaxed">
+              Selective headline metrics make side-by-side comparison difficult, leaving buyers looking for straightforward documentation focused on data quality itself.
+            </p>
+          </article>
+
+          <div class="p-6 bg-sky-400/5 border border-sky-400/20 rounded-2xl">
+            <p class="text-base sm:text-lg text-[var(--muted)] italic leading-relaxed">
+              “Teams evaluating modern systems increasingly move past capability claims to a simpler question:
+              <span class="font-semibold not-italic text-[var(--fg)]">whose data can actually be verified?</span>”
             </p>
           </div>
         </div>
@@ -153,30 +239,42 @@ import {
 
   <div class="section-divider"></div>
 
-  <!-- OPPORTUNITY -->
-  <section id="opportunity" class="py-24 hero-bg">
+  <!-- STRATEGIC POSITIONING -->
+  <section id="opportunity" class="py-20 sm:py-24 hero-bg">
     <div class="mx-auto max-w-screen-xl px-6">
-      <div class="text-center mb-16">
-        <div class="uppercase tracking-[4px] text-xs text-sky-400 mb-4 font-semibold">Strategic Positioning</div>
-        <h2 class="text-4xl md:text-6xl font-display font-bold leading-none tracking-tight mb-6">
-          Own the Semantic<br /><span class="data-gradient">High Ground</span>
+      <div class="text-center mb-14">
+        <p class="uppercase tracking-[4px] text-xs text-sky-400 mb-3 font-semibold">Strategic Positioning</p>
+        <h2 class="text-3xl sm:text-5xl font-display font-bold leading-tight tracking-tight mb-5">
+          Own the Semantic <span class="data-gradient">High Ground</span>
         </h2>
-        <p class="max-w-2xl mx-auto text-xl text-[var(--muted)] leading-relaxed">
-          wegotbetterdata.com is not just a memorable domain. It is a <span class="text-[var(--fg)] font-semibold">category-owning phrase</span> that directly addresses the core question every AI user and buyer is already asking.
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+          {SITE.domain} is a plain-English phrase that states the core premise of a data-first brand directly in the address bar.
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          ['Instant Credibility', 'The name itself conveys authority and expertise in the AI data quality space before a single page is built.'],
-          ['Clear Commercial Intent', '"Better data" = higher performance, lower risk. The value proposition is embedded in the domain itself.'],
-          ['Strong Brand Voice', 'Confident, no-nonsense, superior. A brand voice that commands attention in a noisy marketplace.'],
-          ['Exceptional Memorability', 'Short, punchy, impossible to forget. Built for word-of-mouth virality and organic brand recall.'],
+          [
+            'Immediate Clarity',
+            'Four ordinary words communicate the subject immediately without requiring a separate tagline to decode.',
+          ],
+          [
+            'Direct Commercial Intent',
+            '“Better data” speaks directly to accuracy, grounding, and lower downstream error rates.',
+          ],
+          [
+            'Distinct Brand Voice',
+            'Confident, conversational, and memorable — suited for a product, dataset publisher, or evaluation hub.',
+          ],
+          [
+            'Spoken Recall',
+            'Hear the name once in conversation, on stage, or in a briefing and you know how to spell and type it.',
+          ],
         ].map(([title, body]) => (
-          <div class="card-surface p-8 text-center card-hover reveal">
-            <h3 class="text-lg font-semibold mb-3">{title}</h3>
+          <article class="card-surface p-7 card-hover">
+            <h3 class="font-display text-lg font-semibold mb-3">{title}</h3>
             <p class="text-[var(--muted)] text-sm leading-relaxed">{body}</p>
-          </div>
+          </article>
         ))}
       </div>
     </div>
@@ -184,35 +282,59 @@ import {
 
   <div class="section-divider"></div>
 
-  <!-- PLATFORM -->
-  <section id="platform" class="section-bg py-24">
+  <!-- ILLUSTRATIVE CONCEPTS -->
+  <section id="platform" class="section-bg py-20 sm:py-24">
     <div class="mx-auto max-w-screen-xl px-6">
-      <div class="text-center mb-16">
-        <div class="uppercase tracking-[4px] text-xs text-sky-400 mb-4 font-semibold">Platform Potential</div>
-        <h2 class="text-4xl md:text-6xl font-display font-bold leading-none tracking-tight mb-6">
-          What a Strategic<br /><span class="data-gradient">Buyer Can Build</span>
+      <div class="text-center mb-14">
+        <p class="uppercase tracking-[4px] text-xs text-sky-400 mb-3 font-semibold">Illustrative Concepts</p>
+        <h2 class="text-3xl sm:text-5xl font-display font-bold leading-tight tracking-tight mb-5">
+          Six Directions a <span class="data-gradient">Buyer Could Build</span>
         </h2>
-        <p class="max-w-2xl mx-auto text-xl text-[var(--muted)]">
-          A powerful foundation for high-value platforms with multiple monetization paths.
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-[var(--muted)]">
+          Concept sketches illustrating how an engineering, research, or publishing team could position {SITE.domain}.
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
-          ['01', 'AI Data Quality Index & Leaderboards', 'Objective rankings on accuracy, factual grounding, data freshness, bias mitigation, and source transparency.'],
-          ['02', 'Enterprise Procurement & Due Diligence', 'Decision frameworks, risk scoring, and vendor comparison reports for high-stakes procurement.'],
-          ['03', 'Consumer & Developer Decision Engine', 'Trustworthy guidance for choosing AI tools based on real data performance rather than marketing hype.'],
-          ['04', 'Data Trust Score API & Widgets', 'Embeddable widgets and API integrations that display verified data-quality signals.'],
-          ['05', 'Premium Research, Reports & Newsletters', '"The State of AI Data Quality" reports and executive briefings — high-margin subscription revenue.'],
-          ['06', 'Certification & Badging Program', '"Better Data Certified" seals for providers meeting rigorous, transparent standards.'],
+          [
+            '01',
+            'AI Data Quality Index',
+            'Structured side-by-side comparisons focused on factual grounding, dataset freshness, and source documentation.',
+          ],
+          [
+            '02',
+            'Enterprise Procurement Rubrics',
+            'Evaluation checklists, governance templates, and vendor review frameworks for technical procurement teams.',
+          ],
+          [
+            '03',
+            'Developer Evaluation Hub',
+            'Open reference suites and repeatable testing workflows for engineers measuring retrieval and corpus quality.',
+          ],
+          [
+            '04',
+            'Data Provenance & Signal API',
+            'Technical interfaces and status cards surfacing dataset lineage, schema validation, and update cadence.',
+          ],
+          [
+            '05',
+            'Research Briefings & Publications',
+            'Editorial reports and technical digests examining data hygiene, labeling standards, and evaluation practice.',
+          ],
+          [
+            '06',
+            'Open Methodology & Documentation',
+            'Transparent disclosure formats for organizations documenting how training and evaluation datasets are assembled.',
+          ],
         ].map(([num, title, body]) => (
-          <div class="card-surface p-8 card-hover reveal">
-            <div class="w-12 h-12 rounded-xl bg-sky-400/10 flex items-center justify-center mb-5">
-              <span class="text-sky-400 text-2xl font-display font-bold">{num}</span>
+          <article class="card-surface p-7 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-sky-400/10 flex items-center justify-center mb-5">
+              <span class="text-sky-400 text-xl font-display font-bold">{num}</span>
             </div>
-            <h3 class="text-xl font-semibold mb-3">{title}</h3>
+            <h3 class="font-display text-xl font-semibold mb-3">{title}</h3>
             <p class="text-[var(--muted)] leading-relaxed text-sm">{body}</p>
-          </div>
+          </article>
         ))}
       </div>
     </div>
@@ -220,103 +342,83 @@ import {
 
   <div class="section-divider"></div>
 
-  <!-- VALUE -->
-  <section id="value" class="hero-bg py-24">
+  <!-- NAMING STRENGTHS -->
+  <section id="value" class="hero-bg py-20 sm:py-24">
     <div class="mx-auto max-w-screen-xl px-6">
-      <div class="text-center mb-16">
-        <div class="uppercase tracking-[4px] text-xs text-sky-400 mb-4 font-semibold">Domain Valuation</div>
-        <h2 class="text-4xl md:text-6xl font-display font-bold leading-none tracking-tight mb-6">
-          Why This Domain Supports a<br /><span class="data-gradient">Premium Acquisition</span>
+      <div class="text-center mb-14">
+        <p class="uppercase tracking-[4px] text-xs text-sky-400 mb-3 font-semibold">Naming Strengths</p>
+        <h2 class="text-3xl sm:text-5xl font-display font-bold leading-tight tracking-tight mb-5">
+          Why This <span class="data-gradient">.com Stands Out</span>
         </h2>
-        <p class="max-w-2xl mx-auto text-xl text-[var(--muted)]">
-          The AI market has already demonstrated extraordinary willingness to pay for category-defining digital assets.
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-[var(--muted)]">
+          A straightforward, conversational .com that carries its positioning in plain English.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        {[
-          ['¹', 'Exact Commercial Relevance', 'It contains the precise language buyers use when evaluating AI solutions. "Who has better data?" is the question — this domain is the answer.'],
-          ['²', 'Perfect Market Timing', 'The industry is shifting from capability hype to trust, accuracy, and data accountability. This domain owns that conversation.'],
-          ['³', 'Brand + Keyword Strength', 'Short, confident, memorable, and keyword-rich on a premium .com — delivering both SEO power and brand authority.'],
-        ].map(([num, title, body]) => (
-          <div class="card-surface p-8 card-hover reveal">
-            <div class="w-14 h-14 rounded-2xl bg-sky-400/10 flex items-center justify-center mb-6">
-              <span class="text-sky-400 text-2xl font-display font-bold">{num}</span>
-            </div>
-            <h3 class="text-xl font-semibold mb-4">{title}</h3>
-            <p class="text-[var(--muted)] leading-relaxed">{body}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="mt-16 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href={BUY_MAILTO} class="btn-accent" data-track="value-buy">Buy Now · {SITE.priceDisplay}</a>
-        <a href={OFFER_MAILTO} class="btn-outline" data-track="value-offer">Make Offer</a>
-        <a href="/insights/" class="btn-outline">Read valuation insights</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section-bg py-24 border-t border-[var(--border)]" aria-labelledby="proof-heading">
-    <div class="mx-auto max-w-screen-xl px-6">
-      <div class="text-center mb-12">
-        <p class="uppercase tracking-[3px] text-xs text-sky-400 mb-3 font-semibold">Social proof</p>
-        <h2 id="proof-heading" class="font-display text-3xl md:text-5xl font-bold tracking-tight">What buyers say about premium domains</h2>
-      </div>
       <div class="grid md:grid-cols-3 gap-6">
-        {TESTIMONIALS.map((t) => (
-          <blockquote class="card-surface p-8 reveal">
-            <p class="text-[var(--muted)] leading-relaxed mb-6">“{t.quote}”</p>
-            <footer>
-              <cite class="not-italic font-semibold text-[var(--fg)]">{t.name}</cite>
-              <p class="text-sm text-[var(--muted)]">{t.role}</p>
-            </footer>
-          </blockquote>
+        {[
+          [
+            '01',
+            'Plain-English Relevance',
+            'Built from the exact language technical teams and buyers use when comparing datasets, pipelines, and evaluation quality.',
+          ],
+          [
+            '02',
+            'Category-Wide Flexibility',
+            'Fits a B2B data platform, an analytics vendor, a synthetic-data studio, a developer tool, or an editorial publication.',
+          ],
+          [
+            '03',
+            'Clean Domain-Only Transfer',
+            'No legacy software stack or operating baggage — just the domain registration ready for a fresh launch.',
+          ],
+        ].map(([num, title, body]) => (
+          <article class="card-surface p-7 card-hover">
+            <div class="w-12 h-12 rounded-2xl bg-sky-400/10 flex items-center justify-center mb-5">
+              <span class="text-sky-400 text-xl font-display font-bold">{num}</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold mb-3">{title}</h3>
+            <p class="text-[var(--muted)] text-sm leading-relaxed">{body}</p>
+          </article>
         ))}
+      </div>
+
+      <div class="mt-12 flex flex-wrap gap-3 justify-center">
+        <a href={SITE.mailto} class="btn-accent">Email an offer ↗</a>
+        <a href="/acquire/" class="btn-outline">Acquisition details</a>
+        <a href="/insights/" class="btn-outline">Read field notes</a>
       </div>
     </div>
   </section>
 
-  <!-- INSIGHTS TEASER -->
-  <section class="py-20 hero-bg">
+  <!-- FIELD NOTES TEASER -->
+  <section id="insights" class="section-bg py-16 border-t border-[var(--border)]">
     <div class="mx-auto max-w-screen-xl px-6 text-center">
-      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Domain valuation guides & market trends</h2>
-      <p class="text-[var(--muted)] max-w-2xl mx-auto mb-8 text-lg">
-        Weekly insights on premium domain names, investment domains, and AI-category brandables — built to support serious acquisition decisions.
+      <p class="uppercase tracking-[3px] text-xs text-sky-400 font-semibold mb-3">Field notes</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Notes on naming clarity &amp; data trust</h2>
+      <p class="text-[var(--muted)] max-w-2xl mx-auto mb-7 text-base sm:text-lg">
+        Short editorial notes on plain-language .com naming, data-quality positioning, and how a clean domain-only transfer works.
       </p>
-      <a href="/insights/" class="btn-outline">Explore the insights blog</a>
+      <a href="/insights/" class="btn-outline">Explore field notes</a>
     </div>
   </section>
 
-  <script>
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 },
-      );
-      reveals.forEach((el) => io.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add('is-visible'));
-    }
-
-    // Lightweight CTA tracking hook (ready for analytics pixels)
-    document.querySelectorAll('[data-track]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const event = el.getAttribute('data-track');
-        // @ts-expect-error optional analytics
-        window.dataLayer = window.dataLayer || [];
-        // @ts-expect-error optional analytics
-        window.dataLayer.push({ event: 'cta_click', cta: event });
-      });
-    });
-  </script>
+  <!-- FAQ -->
+  <section id="faq" class="hero-bg py-20 border-t border-[var(--border)]">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="uppercase tracking-[3px] text-xs text-sky-400 font-semibold mb-2">FAQ</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-8">Questions buyers ask</h2>
+      <div class="border-t border-[var(--border)]">
+        {FAQS.map((item) => (
+          <details class="faq-item">
+            <summary class="text-base sm:text-lg">
+              <span>{item.question}</span>
+              <span class="text-sky-400 font-mono text-lg" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-5 text-sm sm:text-base text-[var(--muted)] leading-relaxed">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

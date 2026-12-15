@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', '"Source Sans 3"', 'sans-serif'],
+        sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Inter"', 'ui-sans-serif', 'sans-serif'],
       },
       maxWidth: {
         'screen-xl': '1280px',

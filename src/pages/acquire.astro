@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+import {
+  breadcrumbNode,
+  graph,
+  productNode,
+  webPageNode,
+  websiteNode,
+} from '../lib/schema';
+
+const title = `Acquire ${SITE.domain} — ${SITE.askingLine}`;
+const description = `Direct domain-only acquisition details for ${SITE.domain}. ${SITE.askingLine}. Inquiries via ${SITE.email}; closes through an escrow provider chosen by buyer and seller.`;
+
+const jsonLd = graph([
+  websiteNode(),
+  productNode(),
+  webPageNode({ path: '/acquire/', title, description }),
+  breadcrumbNode([
+    { name: 'Home', path: '/' },
+    { name: 'Acquire', path: '/acquire/' },
+  ]),
+]);
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/acquire/" jsonLd={jsonLd}>
+  <section class="py-16 sm:py-24 section-bg data-grid-bg">
+    <div class="mx-auto max-w-screen-xl px-6">
+      <nav class="flex items-center gap-2 text-sm text-[var(--muted)] mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-sky-400 transition-colors">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--fg)]">Acquire</span>
+      </nav>
+
+      <div class="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] items-start">
+        <div>
+          <p class="uppercase tracking-[3px] text-xs text-sky-400 font-semibold mb-3">Domain for sale</p>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4">
+            Acquire {SITE.domain}
+          </h1>
+          <p class="text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
+            Domain-only sale covering the registration and DNS control for {SITE.domain} once escrow clears.
+            This site is an illustrative concept preview, not an operating business, and offers no services.
+          </p>
+
+          <article class="card-surface p-6 sm:p-8 mt-8">
+            <div class="flex items-center justify-between gap-4">
+              <p class="uppercase tracking-[2.5px] text-xs text-sky-400 font-semibold">Availability</p>
+              <span class="rounded-full border border-teal-400/40 bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">
+                Available
+              </span>
+            </div>
+
+            <div class="logo-plate mt-5">
+              <img
+                src={SITE.logoImage}
+                alt="wegotbetterdata.com wordmark with rising navy-to-teal chart icon"
+                width="1366"
+                height="745"
+                loading="eager"
+              />
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-6">{SITE.askingLine}</h2>
+
+            <dl class="grid grid-cols-2 gap-4 mt-6 text-sm">
+              <div>
+                <dt class="text-[var(--muted)]">Asset</dt>
+                <dd class="font-semibold mt-0.5">{SITE.domain}</dd>
+              </div>
+              <div>
+                <dt class="text-[var(--muted)]">Scope</dt>
+                <dd class="font-semibold mt-0.5">Domain-only sale</dd>
+              </div>
+              <div>
+                <dt class="text-[var(--muted)]">Closing</dt>
+                <dd class="font-semibold mt-0.5">Escrow chosen by buyer and seller</dd>
+              </div>
+              <div>
+                <dt class="text-[var(--muted)]">Contact</dt>
+                <dd class="font-semibold mt-0.5">{SITE.email}</dd>
+              </div>
+            </dl>
+          </article>
+
+          <p class="text-sm text-[var(--muted)] mt-6 leading-relaxed">
+            Prospective buyers are responsible for completing an independent trademark review prior to funding escrow. See the
+            <a href="/#faq" class="text-sky-400 underline underline-offset-4">FAQ</a> and
+            <a href="/legal/" class="text-sky-400 underline underline-offset-4">legal notice</a>.
+          </p>
+        </div>
+
+        <aside class="card-surface p-8 sm:p-10">
+          <p class="uppercase tracking-[3px] text-xs text-sky-400 font-semibold mb-3">Direct email only</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Send an acquisition inquiry</h2>
+          <p class="text-[var(--muted)] leading-relaxed mb-6">
+            There is no web form on this site. All inquiries are handled directly by email at
+            <a href={SITE.mailto} class="text-sky-400 underline underline-offset-4">{SITE.email}</a>.
+          </p>
+
+          <ul class="space-y-3 text-sm text-[var(--muted)] list-disc pl-5 mb-8">
+            <li>Your name and organization (if applicable)</li>
+            <li>Your proposed offer and target closing window</li>
+            <li>Preferred escrow provider and registrar transfer preference</li>
+            <li>Brief note on intended brand direction (optional)</li>
+          </ul>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href={SITE.mailto} class="btn-accent flex-1 text-center">
+              Email {SITE.email}
+            </a>
+            <a href="/" class="btn-outline text-center">
+              Back to preview
+            </a>
+          </div>
+
+          <p class="mt-5 font-mono text-xs text-[var(--muted)]">
+            Subject: Offer: {SITE.domain}
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -18,7 +18,7 @@ const insightsCollection = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    category: z.enum(['valuation', 'trends', 'case-study', 'seo']),
+    category: z.enum(['naming', 'trends', 'transfer']),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

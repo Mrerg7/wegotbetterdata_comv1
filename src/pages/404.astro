@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+import { graph, productNode, webPageNode, websiteNode } from '../lib/schema';
+
+const title = `Page Not Found — ${SITE.domain} (Domain for Sale)`;
+const description = `The requested page does not exist. ${SITE.domain} is an illustrative concept preview for a domain-only sale. ${SITE.askingLine}.`;
+
+const jsonLd = graph([
+  websiteNode(),
+  productNode(),
+  webPageNode({ path: '/404.html', title, description }),
+]);
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/404.html" noindex={true} jsonLd={jsonLd}>
+  <section class="py-24 section-bg data-grid-bg">
+    <div class="mx-auto max-w-2xl px-6">
+      <p class="uppercase tracking-[3px] text-xs text-sky-400 font-semibold mb-3">404 · Not found</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4">Page not found.</h1>
+      <p class="text-lg text-[var(--muted)] leading-relaxed mb-8">
+        The requested page does not exist. {SITE.domain} is an illustrative concept preview for a domain-only sale. {SITE.askingLine}.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/" class="btn-accent">Back to homepage</a>
+        <a href="/acquire/" class="btn-outline">Acquisition details</a>
+        <a href={SITE.mailto} class="btn-outline">Email {SITE.email}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

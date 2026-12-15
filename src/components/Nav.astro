@@ -1,23 +1,23 @@
 ---
-import { ACQUISITION_MAILTO, NAV_LINKS } from '../consts';
+import { NAV_LINKS, SITE } from '../consts';
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 glass">
-  <nav class="mx-auto max-w-screen-xl px-4 sm:px-6 h-20 flex items-center justify-between" aria-label="Primary">
-    <a href="/" class="flex items-center gap-x-3 min-h-12" aria-label="WeGotBetterData.com home">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center">
-        <span class="text-[#050914] font-bold text-lg tracking-tighter">WD</span>
+<header class="sticky top-0 left-0 right-0 z-50 glass">
+  <nav class="mx-auto max-w-screen-xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4" aria-label="Primary">
+    <a href="/" class="flex items-center gap-x-3 min-h-11" aria-label="wegotbetterdata.com home">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-cyan-400 to-teal-400 flex items-center justify-center shrink-0">
+        <span class="text-[#050914] font-display font-bold text-base tracking-tighter">WD</span>
       </div>
       <div>
-        <div class="font-semibold tracking-[2px] text-sm text-[var(--fg)]">WEGOTBETTERDATA</div>
-        <div class="text-[10px] text-sky-500/70 -mt-1 tracking-wider">.COM</div>
+        <div class="font-display font-semibold tracking-[1.6px] text-xs sm:text-sm text-[var(--fg)] leading-tight">{SITE.shortName}</div>
+        <div class="text-[10px] text-sky-400 tracking-wider leading-tight">.COM</div>
       </div>
     </a>
 
-    <div class="hidden lg:flex items-center gap-x-7 text-sm tracking-widest text-[var(--muted)]">
+    <div class="hidden lg:flex items-center gap-x-6 text-xs tracking-[1.5px] text-[var(--muted)]">
       {NAV_LINKS.map((link) => (
-        <a href={link.href} class="hover:text-sky-400 transition-colors py-3">
-          {link.label.toUpperCase()}
+        <a href={link.href} class="hover:text-sky-400 transition-colors py-2 uppercase font-medium">
+          {link.label}
         </a>
       ))}
     </div>
@@ -27,7 +27,7 @@ import { ACQUISITION_MAILTO, NAV_LINKS } from '../consts';
         id="theme-toggle"
         type="button"
         class="tap-target inline-flex items-center justify-center rounded-xl border border-[var(--border)] text-[var(--muted)] hover:text-sky-400 hover:border-sky-400/50 transition-colors"
-        aria-label="Toggle light and dark mode"
+        aria-label="Switch color theme"
       >
         <svg class="theme-icon-dark w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -38,12 +38,11 @@ import { ACQUISITION_MAILTO, NAV_LINKS } from '../consts';
       </button>
 
       <a
-        href={ACQUISITION_MAILTO}
-        class="hidden md:inline-flex items-center gap-x-2 min-h-12 px-6 py-2.5 text-xs tracking-[2px] border border-sky-400/40 text-sky-400 hover:bg-sky-400/10 hover:border-sky-400 transition-all rounded-full font-semibold"
-        data-track="nav-inquire"
+        href={SITE.mailto}
+        class="hidden md:inline-flex items-center gap-x-2 min-h-11 px-5 py-2 text-xs tracking-[1.5px] uppercase border border-sky-400/45 text-sky-400 hover:bg-sky-400/10 hover:border-sky-400 transition-all rounded-full font-semibold"
       >
-        INQUIRE
-        <span class="text-base" aria-hidden="true">↗</span>
+        Email an offer
+        <span class="text-sm" aria-hidden="true">↗</span>
       </a>
 
       <button
@@ -54,10 +53,10 @@ import { ACQUISITION_MAILTO, NAV_LINKS } from '../consts';
         aria-controls="mobile-menu"
         aria-label="Open menu"
       >
-        <svg class="menu-icon-open w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="menu-icon-open w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
-        <svg class="menu-icon-close w-6 h-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="menu-icon-close w-5 h-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -69,16 +68,16 @@ import { ACQUISITION_MAILTO, NAV_LINKS } from '../consts';
       {NAV_LINKS.map((link) => (
         <a
           href={link.href}
-          class="mobile-nav-link min-h-12 flex items-center px-3 rounded-xl text-base text-[var(--fg)] hover:bg-sky-400/10 hover:text-sky-400 transition-colors"
+          class="mobile-nav-link min-h-11 flex items-center px-3 rounded-xl text-base text-[var(--fg)] hover:bg-sky-400/10 hover:text-sky-400 transition-colors"
         >
           {link.label}
         </a>
       ))}
       <a
-        href="/#acquire"
-        class="mobile-nav-link mt-2 min-h-12 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 px-4 text-base font-bold text-[#050914]"
+        href={SITE.mailto}
+        class="mobile-nav-link mt-2 min-h-11 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 px-4 text-sm font-bold text-[#050914]"
       >
-        Buy / Inquire
+        Email an offer
       </a>
     </div>
   </div>
@@ -122,7 +121,6 @@ import { ACQUISITION_MAILTO, NAV_LINKS } from '../consts';
   themeBtn?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('wgb-theme', next);
     applyThemeIcons(next);
   });
 </script>

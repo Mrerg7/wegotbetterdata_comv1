@@ -8,9 +8,6 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
-  image: {
-    domains: ['imagedelivery.net'],
-  },
   integrations: [
     tailwind({
       applyBaseStyles: false,
